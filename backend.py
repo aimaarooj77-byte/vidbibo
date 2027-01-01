@@ -7,6 +7,25 @@ import uuid
 import tempfile
 
 app = FastAPI(title="VidBibo")
+from fastapi.responses import Response
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://vidbibo.com/</loc>
+    </url>
+</urlset>"""
+    return Response(content=xml, media_type="application/xml")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots():
+    return Response(
+        content="User-agent: *\nAllow: /\nSitemap: https://vidbibo.com/sitemap.xml\n",
+        media_type="text/plain"
+    )
 
 app.add_middleware(
     CORSMiddleware,
