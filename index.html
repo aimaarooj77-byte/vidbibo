@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidBibo - Free Instagram, TikTok, Facebook & YouTube Shorts Downloader</title>
+  <meta name="description" content="Download Instagram Reels, TikTok videos without watermark, Facebook videos and YouTube Shorts in HD. Free, fast, no login required.">
+  <meta name="keywords" content="instagram downloader, tiktok downloader no watermark, facebook video downloader, youtube shorts downloader, vidbibo">
+  <meta name="robots" content="index, follow">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #ecfaf7; color: #103537; min-height: 100vh; }
+    header { background: white; padding: 16px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .logo { font-size: 1.6rem; font-weight: 800; color: #00756c; text-decoration: none; }
+    .logo span { color: #10b981; }
+    main { max-width: 680px; margin: 40px auto; padding: 0 20px; }
+    h1 { text-align: center; font-size: 2rem; margin-bottom: 8px; color: #0f3d3a; }
+    .sub { text-align: center; color: #4b6b68; margin-bottom: 28px; }
+    .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .badge { background: white; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #00756c; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card { background: white; padding: 28px; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,117,108,0.1); }
+    input { width: 100%; padding: 15px; font-size: 1rem; border: 2px solid #d1e7e4; border-radius: 12px; margin-bottom: 12px; outline: none; }
+    input:focus { border-color: #00756c; }
+    button { width: 100%; padding: 15px; background: #00756c; color: white; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #005a53; }
+    button:disabled { background: #94a3b8; }
+    #status { margin-top: 14px; padding: 12px; border-radius: 10px; text-align: center; font-weight: 500; min-height: 44px; }
+    .info { background: #ecfdf5; color: #065f46; }
+    .error { background: #fef2f2; color: #991b1b; }
+    .success { background: #ecfdf5; color: #065f46; }
+    .note { margin-top: 20px; font-size: 0.8rem; color: #64748b; text-align: center; }
+    footer { text-align: center; padding: 30px; color: #94a3b8; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header><a href="/" class="logo">Vid<span>Bibo</span></a></header>
+  <main>
+    <h1>Video Downloader</h1>
+    <p class="sub">Instagram · TikTok · Facebook · YouTube Shorts</p>
+    <div class="badges">
+      <span class="badge">No Login</span>
+      <span class="badge">HD Quality</span>
+      <span class="badge">No Watermark</span>
+      <span class="badge">Free</span>
+    </div>
+    <div class="card">
+      <input type="url" id="url" placeholder="Paste video link here..." autocomplete="off">
+      <button id="btn" onclick="go()">Download</button>
+      <div id="status"></div>
+      <p class="note">Works with public content only. YouTube may sometimes block downloads due to bot protection.</p>
+    </div>
+  </main>
+  <footer>© 2027 VidBibo · For personal use only</footer>
+
+  <script>
+    async function go() {
+      const url = document.getElementById("url").value.trim();
+      const status = document.getElementById("status");
+      const btn = document.getElementById("btn");
+      if (!url) { status.className = "error"; status.textContent = "Paste a link first"; return; }
+
+      btn.disabled = true;
+      status.className = "info";
+      status.textContent = "Downloading... please wait";
+
+      try {
+        const res = await fetch("/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Download failed");
+        }
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        const disposition = res.headers.get("content-disposition") || "";
+        let name = "video.mp4";
+        const match = disposition.match(/filename="?([^"]+)"?/);
+        if (match) name = match[1];
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        status.className = "success";
+        status.textContent = "Download started!";
+      } catch (e) {
+        status.className = "error";
+        status.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    document.getElementById("url").addEventListener("keypress", e => { if (e.key === "Enter") go(); });
+  </script>
+</body>
+</html>
