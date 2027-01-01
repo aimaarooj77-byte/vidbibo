@@ -3,61 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VidBibo - Free Instagram, TikTok, Facebook & YouTube Shorts Downloader</title>
-  <meta name="description" content="Download Instagram Reels, TikTok videos without watermark, Facebook videos and YouTube Shorts in HD. Free, fast, no login required.">
-  <meta name="keywords" content="instagram downloader, tiktok downloader no watermark, facebook video downloader, youtube shorts downloader, vidbibo">
+  <title>VidBibo - Free Instagram Reels, TikTok, Facebook & YouTube Shorts Downloader</title>
+  <meta name="description" content="Download Instagram Reels, TikTok videos without watermark, Facebook videos and YouTube Shorts in HD for free. No login required. Fast, clean and safe - VidBibo.">
+  <meta name="keywords" content="instagram video downloader, instagram reels downloader, tiktok downloader no watermark, facebook video downloader, youtube shorts downloader, free video downloader, vidbibo">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vidbibo.com/">
+  <meta property="og:title" content="VidBibo - Free Instagram, TikTok, Facebook & YouTube Shorts Downloader">
+  <meta property="og:description" content="Download Instagram Reels, TikTok (no watermark), Facebook and YouTube Shorts in HD. Free, no login.">
+  <meta property="og:type" content="website">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: #ecfaf7; color: #103537; min-height: 100vh; }
-    header { background: white; padding: 16px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .logo { font-size: 1.6rem; font-weight: 800; color: #00756c; text-decoration: none; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e2937; line-height: 1.7; }
+    header { background: white; padding: 16px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 50; }
+    .logo { font-size: 1.7rem; font-weight: 800; color: #0f766e; text-decoration: none; }
     .logo span { color: #10b981; }
-    main { max-width: 680px; margin: 40px auto; padding: 0 20px; }
-    h1 { text-align: center; font-size: 2rem; margin-bottom: 8px; color: #0f3d3a; }
-    .sub { text-align: center; color: #4b6b68; margin-bottom: 28px; }
-    .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .badge { background: white; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #00756c; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    .card { background: white; padding: 28px; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,117,108,0.1); }
-    input { width: 100%; padding: 15px; font-size: 1rem; border: 2px solid #d1e7e4; border-radius: 12px; margin-bottom: 12px; outline: none; }
-    input:focus { border-color: #00756c; }
-    button { width: 100%; padding: 15px; background: #00756c; color: white; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-    button:hover { background: #005a53; }
+    nav { margin-top: 8px; }
+    nav a { margin-right: 18px; color: #475569; text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: #0f766e; }
+    main { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
+    .hero { text-align: center; margin-bottom: 30px; }
+    h1 { font-size: 2rem; color: #0f3d3a; margin-bottom: 10px; }
+    .hero p { color: #475569; font-size: 1.05rem; }
+    .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .badge { background: #ecfdf5; color: #065f46; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .tool { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 40px; }
+    input { width: 100%; padding: 15px; font-size: 1rem; border: 2px solid #e2e8f0; border-radius: 12px; margin-bottom: 12px; outline: none; }
+    input:focus { border-color: #0f766e; }
+    button { width: 100%; padding: 15px; background: #0f766e; color: white; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0d5c56; }
     button:disabled { background: #94a3b8; }
     #status { margin-top: 14px; padding: 12px; border-radius: 10px; text-align: center; font-weight: 500; min-height: 44px; }
     .info { background: #ecfdf5; color: #065f46; }
     .error { background: #fef2f2; color: #991b1b; }
     .success { background: #ecfdf5; color: #065f46; }
-    .note { margin-top: 20px; font-size: 0.8rem; color: #64748b; text-align: center; }
+    .section { background: white; padding: 28px; border-radius: 16px; margin-bottom: 20px; }
+    .section h2 { color: #0f3d3a; margin-bottom: 14px; font-size: 1.35rem; }
+    .section p, .section li { color: #334155; margin-bottom: 10px; }
+    .section ol, .section ul { margin-left: 20px; }
+    .faq-item { margin-bottom: 16px; }
+    .faq-item strong { color: #0f3d3a; }
     footer { text-align: center; padding: 30px; color: #94a3b8; font-size: 0.85rem; }
+    .note { font-size: 0.8rem; color: #64748b; margin-top: 12px; text-align: center; }
   </style>
 </head>
 <body>
-  <header><a href="/" class="logo">Vid<span>Bibo</span></a></header>
+  <header>
+    <a href="/" class="logo">Vid<span>Bibo</span></a>
+    <nav>
+      <a href="#how">How to Use</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Video Downloader</h1>
-    <p class="sub">Instagram · TikTok · Facebook · YouTube Shorts</p>
-    <div class="badges">
-      <span class="badge">No Login</span>
-      <span class="badge">HD Quality</span>
-      <span class="badge">No Watermark</span>
-      <span class="badge">Free</span>
-    </div>
-    <div class="card">
-      <input type="url" id="url" placeholder="Paste video link here..." autocomplete="off">
-      <button id="btn" onclick="go()">Download</button>
+    <section class="hero">
+      <h1>Free Instagram, TikTok, Facebook & YouTube Shorts Downloader</h1>
+      <p>Download videos in HD quality instantly. No login, no watermark, no app needed.</p>
+      <div class="badges">
+        <span class="badge">Instagram Reels</span>
+        <span class="badge">TikTok No Watermark</span>
+        <span class="badge">Facebook Videos</span>
+        <span class="badge">YouTube Shorts</span>
+      </div>
+    </section>
+
+    <section class="tool" id="tool">
+      <input type="url" id="url" placeholder="Paste Instagram, TikTok, Facebook or YouTube Shorts link here..." autocomplete="off">
+      <button id="btn" onclick="downloadVideo()">Download Video</button>
       <div id="status"></div>
-      <p class="note">Works with public content only. YouTube may sometimes block downloads due to bot protection.</p>
-    </div>
+      <p class="note">Only public content can be downloaded. Please respect creators' rights.</p>
+    </section>
+
+    <section class="section" id="how">
+      <h2>How to Download Videos</h2>
+      <ol>
+        <li>Open Instagram, TikTok, Facebook or YouTube and find the video you want.</li>
+        <li>Copy the video link (Share → Copy Link).</li>
+        <li>Paste the link in the box above.</li>
+        <li>Click the <strong>Download</strong> button.</li>
+        <li>Wait a few seconds. The video will download to your device.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Supported Platforms</h2>
+      <p><strong>Instagram:</strong> Download Reels, posts and videos from public accounts.</p>
+      <p><strong>TikTok:</strong> Save TikTok videos without watermark in MP4 format.</p>
+      <p><strong>Facebook:</strong> Download Facebook videos, Reels and Watch content.</p>
+      <p><strong>YouTube Shorts:</strong> Download YouTube Shorts (some videos may be restricted).</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>Is VidBibo free?</strong>
+        <p>Yes, VidBibo is completely free to use.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Do I need to log in?</strong>
+        <p>No. We never ask for your password or login details.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Can I download private videos?</strong>
+        <p>No. Only public content is supported.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Why is YouTube sometimes not working?</strong>
+        <p>YouTube has strong bot protection. Some videos may fail to download.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Is it safe?</strong>
+        <p>Yes. We don't store your videos or personal information.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About VidBibo</h2>
+      <p>VidBibo is a free online tool that helps you download videos from Instagram, TikTok, Facebook and YouTube Shorts. It is designed to be simple, fast and clean — no fake buttons, no aggressive ads, no login required.</p>
+      <p>Use it for personal purposes only and always respect copyright and platform terms of service.</p>
+    </section>
   </main>
-  <footer>© 2027 VidBibo · For personal use only</footer>
+
+  <footer>
+    <p>© 2027 VidBibo · Free Video Downloader · For personal use only</p>
+  </footer>
 
   <script>
-    async function go() {
+    async function downloadVideo() {
       const url = document.getElementById("url").value.trim();
       const status = document.getElementById("status");
       const btn = document.getElementById("btn");
-      if (!url) { status.className = "error"; status.textContent = "Paste a link first"; return; }
+
+      if (!url) {
+        status.className = "error";
+        status.textContent = "Please paste a video link.";
+        return;
+      }
 
       btn.disabled = true;
       status.className = "info";
@@ -69,30 +151,39 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ url })
         });
+
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           throw new Error(err.detail || "Download failed");
         }
+
         const blob = await res.blob();
-        const a = document.createElement("a");
         const disposition = res.headers.get("content-disposition") || "";
-        let name = "video.mp4";
+        let filename = "video.mp4";
         const match = disposition.match(/filename="?([^"]+)"?/);
-        if (match) name = match[1];
+        if (match) filename = match[1];
+
+        const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = name;
+        a.download = filename;
+        document.body.appendChild(a);
         a.click();
+        a.remove();
         URL.revokeObjectURL(a.href);
+
         status.className = "success";
-        status.textContent = "Download started!";
+        status.textContent = "Download started! Check your downloads folder.";
       } catch (e) {
         status.className = "error";
-        status.textContent = e.message;
+        status.textContent = e.message || "Something went wrong. Try again.";
       } finally {
         btn.disabled = false;
       }
     }
-    document.getElementById("url").addEventListener("keypress", e => { if (e.key === "Enter") go(); });
+
+    document.getElementById("url").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") downloadVideo();
+    });
   </script>
 </body>
 </html>
